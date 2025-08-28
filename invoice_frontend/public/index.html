@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Passenger Invoice Management UI"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>Passenger Invoice Management</title>
+    <style>
+      /* Reset some defaults */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        background: #f9fafb;
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background-color: #1d4ed8; /* blue-700 */
+        color: white;
+        padding: 1rem 2rem;
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+      }
+      main {
+        flex-grow: 1;
+        padding: 1.5rem 2rem;
+        max-width: 1200px;
+        margin: auto;
+        width: 100%;
+      }
+      h2 {
+        margin-top: 0;
+        color: #1e40af; /* blue-800 */
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgb(0 0 0 / 0.05);
+      }
+      th, td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb; /* gray-200 */
+      }
+      th {
+        background-color: #f3f4f6; /* gray-100 */
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      button {
+        cursor: pointer;
+        padding: 0.35rem 0.75rem;
+        border: none;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        transition: background-color 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-download {
+        background-color: #3b82f6; /* blue-500 */
+        color: white;
+      }
+      .btn-download:hover:not(:disabled) {
+        background-color: #2563eb; /* blue-600 */
+      }
+      .btn-parse {
+        background-color: #10b981; /* green-500 */
+        color: white;
+      }
+      .btn-parse:hover:not(:disabled) {
+        background-color: #059669; /* green-600 */
+      }
+      .status {
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 12px;
+        display: inline-block;
+        font-size: 0.85rem;
+        text-transform: capitalize;
+      }
+      .status.pending {
+        background-color: #fbbf24; /* yellow-400 */
+        color: #78350f; /* yellow-900 */
+      }
+      .status.success {
+        background-color: #22c55e; /* green-500 */
+        color: white;
+      }
+      .status.error {
+        background-color: #ef4444; /* red-500 */
+        color: white;
+      }
+      .status.notfound {
+        background-color: #6b7280; /* gray-500 */
+        color: white;
+      }
+      .error-badge {
+        background-color: #dc2626; /* red-600 */
+        color: white;
+        padding: 0.15rem 0.4rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        margin-left: 0.5rem;
+        font-weight: 700;
+      }
+      .flag-review {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+        user-select: none;
+      }
+      /* Responsive table wrapper */
+      .table-wrapper {
+        overflow-x: auto;
+      }
+      /* Loading & empty state */
+      .status-message {
+        text-align: center;
+        color: #6b7280; /* gray-500 */
+        padding: 2rem 0;
+        font-size: 1.1rem;
+      }
+      a.pdf-link {
+        color: #2563eb; /* blue-600 */
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+      a.pdf-link:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      Passenger Invoice Management
+    </header>
+    <main>
+      <h2>Passenger Records</h2>
+      <div class="table-wrapper">
+        <table aria-label="Passenger Records Table">
+          <thead>
+            <tr>
+              <th>Passenger Name</th>
+              <th>Download Status</th>
+              <th>Parse Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="passenger-records">
+            <!-- Populate dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Parsed Invoices</h2>
+      <div class="table-wrapper">
+        <table aria-label="Parsed Invoices Table">
+          <thead>
+            <tr>
+              <th>Invoice No</th>
+              <th>Date</th>
+              <th>Airline</th>
+              <th>Amount</th>
+              <th>GSTIN</th>
+              <th>Status</th>
+              <th>Flag for Review</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="parsed-invoices">
+            <!-- Populate dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

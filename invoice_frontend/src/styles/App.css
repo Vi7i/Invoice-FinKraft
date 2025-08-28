@@ -1,0 +1,12 @@
+.App {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.container {
+  padding-bottom: 2rem;
+}
